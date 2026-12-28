@@ -1,0 +1,46 @@
+name: Java 21 Maven CI
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build, Test, and Smoke Run (JDK 21)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK 21 with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Verify JDK and Maven toolchain
+        run: |
+          java -version
+          mvn -version
+
+      - name: Run unit, edge-case, and timing-budget tests
+        run: mvn -B --no-transfer-progress clean test
+
+      - name: Execute Personal Finance Tracker smoke run
+        run: mvn -B --no-transfer-progress exec:java -Dexec.args="config/app.properties Groceries"
+
+      - name: Upload Surefire test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          if-no-files-found: ignore

@@ -1,0 +1,6 @@
+{
+  "name": "FinTrack Level 25 — JDK Tooling Setup",
+  "description": "Production-ready Java 21 Maven Personal Finance Tracker workbench with externalized config, strict input hygiene, timing budgets, JUnit 5 tests, CI workflow, and interactive 65,000-record engine explorer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

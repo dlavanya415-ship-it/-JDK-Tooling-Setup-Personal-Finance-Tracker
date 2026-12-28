@@ -1,11 +1,8 @@
-<div align="center">
+# FinTrack Level 25 — JDK Tooling Setup & Workbench
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+This repository contains two clean, decoupled parts:
 
-  <h1>Built with AI Studio</h2>
+1. **`java-project/`** — The complete, standalone **Java 21 + Apache Maven** Personal Finance Tracker project ready to open directly in IntelliJ IDEA, push to GitHub, and run in GitHub Actions CI.
+2. **Interactive Web Workbench (`/src`)** — A browser-based companion running on port 3000 that lets you execute a faithful TypeScript port of `LedgerEngine` across 65,000 records with live timing & input hygiene inspection, browse every project file, run the mirror test suite, and download the entire `java-project/` folder as a ready-to-use `.zip` archive.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+See [`java-project/README.md`](java-project/README.md) for IntelliJ IDEA setup, Git tracking, Maven commands, measured timings note, security check, and trade-offs report.
